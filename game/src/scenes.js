@@ -65,6 +65,28 @@ export const LEVELS = [
       { id: 'mushrooms', x: 168, y: 346, r: 26, label: 'A third mushroom sprouted' },
     ],
   },
+  {
+    id: 'bakery',
+    name: 'Dawn Bakery',
+    tagline: 'First light, warm bread, and a cat who saw everything twice.',
+    timeSeconds: 270,
+    hints: 3,
+    differences: [
+      { id: 'clock-hands', x: 298, y: 70, r: 28, label: 'The bakery clock jumped an hour' },
+      { id: 'oven-glow', x: 96, y: 238, r: 32, label: 'The oven fire died down' },
+      { id: 'loaf-count', x: 452, y: 150, r: 30, label: 'One loaf left the top shelf' },
+      { id: 'lamp-color', x: 168, y: 84, r: 26, label: 'A hanging lamp turned rose' },
+      { id: 'cat-scarf', x: 330, y: 288, r: 28, label: 'The bakery cat lost its scarf' },
+      { id: 'jar-label', x: 524, y: 238, r: 26, label: 'The jam jar label changed its fruit' },
+      { id: 'menu-star', x: 196, y: 168, r: 26, label: 'The menu board lost its star' },
+      { id: 'plant-flower', x: 548, y: 116, r: 26, label: 'The window plant bloomed' },
+      { id: 'curtain-dots', x: 64, y: 116, r: 30, label: 'The curtain dots vanished' },
+      { id: 'croissant-count', x: 250, y: 262, r: 28, label: 'A croissant was eaten' },
+      { id: 'teapot-steam', x: 420, y: 272, r: 28, label: 'The teapot stopped steaming' },
+      { id: 'cheese-wedge', x: 140, y: 340, r: 26, label: 'The mouse-hole cheese grew' },
+      { id: 'sign-letter', x: 368, y: 84, r: 28, label: 'The OPEN sign flipped to CLOSED colours' },
+    ],
+  },
 ];
 
 export function levelByIndex(index) {

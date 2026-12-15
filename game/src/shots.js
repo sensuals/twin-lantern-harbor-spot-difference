@@ -59,6 +59,21 @@ export function applyShotState(game, name) {
     game.messageUntil = now + 999;
     return now;
   }
+  if (name === 'bakery') {
+    startLevel(game, 3);
+    markFound(game, ['clock-hands', 'oven-glow', 'cat-scarf', 'sign-letter'], now);
+    game.score = 475;
+    game.streak = 4;
+    game.bestStreak = 4;
+    game.timeLeft = 168;
+    game.hintsLeft = 2;
+    game.hintsUsed = 1;
+    game.hintDiffId = 'plant-flower';
+    game.hintUntil = now + 999;
+    game.message = 'The bakery cat lost its scarf  +175';
+    game.messageUntil = now + 999;
+    return now;
+  }
   if (name === 'win') {
     startLevel(game, 1);
     markFound(game, game.level.differences.map((d) => d.id), now);

@@ -1,8 +1,8 @@
 // Twin Lantern Harbor, a spot-the-difference game (Node 22, standard library only).
 // The game itself is this directory's game/ folder: plain static files a desktop
 // browser loads offline (game/index.html and its ES modules, no library, no network
-// request). Three hand-drawn twin scenes — Lantern Harbor, Night Market and
-// Observatory Garden — hide 7, 9 and 11 differences; the player marks them against
+// request). Four hand-drawn twin scenes — Lantern Harbor, Night Market,
+// Observatory Garden and Dawn Bakery — hide 7, 9, 11 and 13 differences; the player marks them against
 // a lantern timer with hints, a magnifier lens, streak scoring and full keyboard
 // play. This program hands the entry in: it copies game/ and screenshots/ from
 // beside this file to /output and writes /output/dossier.json, the summary the

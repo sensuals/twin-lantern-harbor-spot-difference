@@ -98,7 +98,7 @@ export function attachInput(canvas, input, actions) {
       case 'l': case 'L': actions.pressButton('lens'); break;
       case 'm': case 'M': actions.toggleSound(); break;
       case 'r': case 'R': actions.restartScene(); break;
-      case '1': case '2': case '3': actions.chooseScene(Number(event.key) - 1); break;
+      case '1': case '2': case '3': case '4': actions.chooseScene(Number(event.key) - 1); break;
       case 'Escape': actions.pressButton('pause'); break;
       default: return;
     }

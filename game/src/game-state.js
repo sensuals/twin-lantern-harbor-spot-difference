@@ -16,7 +16,7 @@ import {
 export const WRONG_CLICK_PENALTY_SECONDS = 5;
 export const HINT_PULSE_SECONDS = 2.6;
 
-const BEST_KEY = 'twin-lantern-harbor-best';
+const BEST_KEY = 'cat-saw-it-twice-best';
 
 export function loadBestScores() {
   try {

@@ -1,4 +1,4 @@
-// Twin Lantern Harbor — boot, render loop and screen overlays.
+// The Cat Saw It Twice — boot, render loop and screen overlays.
 //
 // Each panel is painted to its own offscreen canvas (the left picture plain,
 // the right with every difference flipped), then composited with markers, the
@@ -158,18 +158,18 @@ function card(x, y, w, h) {
 function drawMenuOverlay() {
   ctx.fillStyle = 'rgba(10, 13, 32, 0.45)';
   ctx.fillRect(0, 72, VIEW_WIDTH, 378);
-  card(390, 108, 500, 300);
+  card(390, 92, 500, 332);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffd873';
-  ctx.font = '900 40px system-ui, sans-serif';
-  ctx.fillText('Twin Lantern Harbor', 640, 162);
+  ctx.font = '900 37px system-ui, sans-serif';
+  ctx.fillText('The Cat Saw It Twice', 640, 146);
   ctx.fillStyle = '#ffeecb';
   ctx.font = '600 17px system-ui, sans-serif';
-  ctx.fillText('Two pictures. A handful of quiet lies.', 640, 190);
-  ctx.fillText('Find every difference before the lantern timer dies.', 640, 214);
+  ctx.fillText('Two pictures. A handful of quiet lies.', 640, 174);
+  ctx.fillText('Find every difference before the lantern timer dies.', 640, 198);
   const best = loadBestScores();
   LEVELS.forEach((level, i) => {
-    const y = 238 + i * 46;
+    const y = 216 + i * 44;
     ctx.fillStyle = i === game.levelIndex ? '#ffd23c' : '#2c3563';
     ctx.beginPath();
     ctx.roundRect(470, y, 340, 38, 10);
@@ -181,7 +181,7 @@ function drawMenuOverlay() {
   });
   ctx.fillStyle = '#b9c2e8';
   ctx.font = '600 14px system-ui, sans-serif';
-  ctx.fillText('Click a scene, or press 1 · 2 · 3. Wrong clicks cost 5 seconds.', 640, 392);
+  ctx.fillText('Click a scene, or press 1 · 2 · 3 · 4. Wrong clicks cost 5 seconds.', 640, 408);
 }
 
 function drawPausedOverlay() {

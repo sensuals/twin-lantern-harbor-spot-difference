@@ -57,7 +57,7 @@ export function drawHud(ctx, game, lensOn) {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#ffd873';
   ctx.font = '800 25px system-ui, sans-serif';
-  ctx.fillText('Twin Lantern Harbor', 24, 34);
+  ctx.fillText('The Cat Saw It Twice', 24, 34);
   ctx.fillStyle = '#b9c2e8';
   ctx.font = '600 15px system-ui, sans-serif';
   ctx.fillText(`Spot the difference · ${game.level.name}`, 24, 58);
@@ -163,11 +163,11 @@ export function drawFooter(ctx, game, now) {
   if (game.message && now < game.messageUntil) {
     ctx.fillStyle = '#ffeecb';
     ctx.font = '600 15px system-ui, sans-serif';
-    ctx.fillText(game.message, 446, 470);
+    ctx.fillText(game.message, 584, 470);
   } else {
     ctx.fillStyle = '#8a94b8';
     ctx.font = '600 13px system-ui, sans-serif';
-    ctx.fillText('Click either picture · Shift = magnifier · H = hint · Arrows + Enter = keyboard · P = pause', 446, 470);
+    ctx.fillText('Click either picture · Shift = lens · H = hint · Arrows + Enter · P = pause', 584, 470);
   }
 }
 

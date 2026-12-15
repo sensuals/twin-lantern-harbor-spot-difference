@@ -1,9 +1,9 @@
 globalThis.localStorage = { _:{}, getItem(k){return this._[k]??null}, setItem(k,v){this._[k]=v} };
-const { createGame, startLevel, markAtPoint, useHint, tickGame, remainingCount } = await import('./game/src/game-state.js');
-const { LEVELS } = await import('./game/src/scenes.js');
+const { createGame, startLevel, markAtPoint, useHint, tickGame, remainingCount } = await import('../game/src/game-state.js');
+const { LEVELS } = await import('../game/src/scenes.js');
 let fail = 0;
 const check = (name, cond) => { console.log((cond?'PASS':'FAIL'), name); if(!cond) fail++; };
-for (let li = 0; li < 3; li++) {
+for (let li = 0; li < LEVELS.length; li++) {
   const g = createGame(); startLevel(g, li);
   check(`level ${li} diffs ${LEVELS[li].differences.length}`, remainingCount(g) === LEVELS[li].differences.length);
   const t0 = g.timeLeft;
