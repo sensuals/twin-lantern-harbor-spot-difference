@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>browser test</title>
+<iframe id="f" src="../game/index.html" width="1280" height="480"></iframe>
+<pre id="out">RUNNING</pre>
+<script>
+const out = [];
+const check = (name, cond) => out.push(`${cond ? 'PASS' : 'FAIL'} ${name}`);
+document.getElementById('f').addEventListener('load', () => {
+  setTimeout(() => {
+    try {
+      const w = document.getElementById('f').contentWindow;
+      const { game, actions } = w.__twinLantern;
+      check('boots to menu', game.screen === 'menu');
+      actions.chooseScene(1);
+      check('scene 2 playing, 9 diffs', game.screen === 'playing' && game.level.differences.length === 9);
+      const before = game.timeLeft;
+      actions.mark(300, 30);
+      check('wrong click -5s', Math.abs(game.timeLeft - (before - 5)) < 1.5 && game.mistakes === 1);
+      actions.pressButton('hint');
+      check('hint pulses a diff', !!game.hintDiffId && game.hintsLeft === 2);
+      for (const d of [...game.level.differences]) actions.mark(d.x, d.y);
+      check('all found wins', game.screen === 'won' && game.foundIds.size === 9 && game.stars >= 1);
+      actions.chooseScene(2);
+      check('scene 3, 11 diffs', game.level.differences.length === 11 && game.screen === 'playing');
+      actions.pressButton('pause');
+      check('pause', game.screen === 'paused');
+      actions.pressButton('pause');
+      check('resume', game.screen === 'playing');
+      actions.pressButton('lens');
+      check('lens toggles', w.__twinLantern.input.lensToggled === true);
+    } catch (err) {
+      out.push('FAIL exception ' + err.message);
+    }
+    document.getElementById('out').textContent = out.join('\n');
+    document.title = out.some((l) => l.startsWith('FAIL')) ? 'TEST-FAIL' : 'TEST-PASS';
+  }, 600);
+});
+</script>

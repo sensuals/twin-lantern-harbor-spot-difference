@@ -1,5 +1,1 @@
-[
-  { "name": "1-start.jpg", "query": "?shot=start&seed=1" },
-  { "name": "2-play.jpg", "query": "?shot=play&seed=1" },
-  { "name": "3-end.jpg", "query": "?shot=end&seed=1" }
-]
+[{"name":"1-cover-night-market.jpg","query":"?shot=cover"},{"name":"2-lantern-harbor.jpg","query":"?shot=harbor"},{"name":"3-observatory-garden.jpg","query":"?shot=garden"},{"name":"4-every-difference-found.jpg","query":"?shot=win"}]

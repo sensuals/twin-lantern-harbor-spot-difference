@@ -1,79 +1,78 @@
-// The screenshot scenes behind ?shot=start|play|end. Each one plays the real rules forward from a
-// fresh world for a fixed number of steps, steered by a simple autopilot (look ahead each way the
-// paddle could move, keep clear of blocks, chase the lowest coin when that is safe), so the frame
-// is what a short game really looks like and the same seed always gives the same frame.
-import { FIELD, PLAYER, STEP } from './config.js';
-import { EVENT_OVER, KIND_BLOCK } from './world.js';
-import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE } from './render.js';
+// Deterministic screenshot states, reached with ?shot=<name>.
+//
+// The screenshots that hand this game in are real renders of these states:
+// the cover is a Night Market hunt mid-flight (four found, five still hiding,
+// a hint ring pulsing, the timer draining), then the harbor opening, the
+// observatory at its hardest, and the win screen with every marker placed.
+// Each state also freezes the ambient clock so a re-render is byte-identical.
 
-const START_SECONDS = 5;
-const PLAY_SECONDS = 26;
-const END_LIMIT_SECONDS = 600;
-/**
- * How far ahead, in seconds, the autopilot checks each way it could move: the play scene's pilot
- * looks well ahead and keeps all its lives; the end scene's looks only a moment ahead, so it is
- * caught out once the blocks speed up, as a hurried player is.
- */
-const HORIZON_PLAY = 0.7;
-const HORIZON_END = 0.25;
-const SAMPLE = 1 / 30;
-const DIRECTIONS = [0, -1, 1];
-/** Extra room, each side, it keeps between the paddle and a block. */
-const MARGIN = 10;
+import { startLevel } from './game-state.js';
 
-/** Seconds until moving in `direction` (-1, 0, 1) runs the paddle into a block; Infinity when it never does. */
-function timeToHit(state, direction, horizon) {
-  const player = state.player;
-  for (let t = SAMPLE; t <= horizon; t += SAMPLE) {
-    const x = Math.min(FIELD.width - player.width, Math.max(0, player.x + direction * PLAYER.speed * t));
-    for (let index = 0; index < state.items.length; index += 1) {
-      const item = state.items[index];
-      if (!item.active || item.kind !== KIND_BLOCK) continue;
-      const y = item.y + item.speed * t;
-      if (y + item.height > player.y && y < player.y + player.height && item.x < x + player.width + MARGIN && item.x + item.width > x - MARGIN) return t;
-    }
-  }
-  return Infinity;
+export const SHOT_NAMES = ['cover', 'harbor', 'garden', 'win'];
+
+function markFound(game, ids, now) {
+  ids.forEach((id, i) => {
+    game.foundIds.add(id);
+    game.foundAt.set(id, now - 2 - i);
+  });
 }
 
-/** Of the safe ways to move, the one toward the lowest coin (or the centre); else the one that is hit last. */
-function autopilot(state, horizon) {
-  const player = state.player;
-  let coin = null;
-  for (let index = 0; index < state.items.length; index += 1) {
-    const item = state.items[index];
-    if (item.active && item.kind !== KIND_BLOCK && (coin === null || item.y > coin.y)) coin = item;
+export function applyShotState(game, name) {
+  const now = 100;
+  if (name === 'cover') {
+    startLevel(game, 1);
+    markFound(game, ['awning-stripes', 'sign-lantern', 'melon-count', 'umbrella-dots'], now);
+    game.score = 475;
+    game.streak = 4;
+    game.bestStreak = 4;
+    game.timeLeft = 72;
+    game.hintsLeft = 2;
+    game.hintsUsed = 1;
+    game.hintDiffId = 'fish-sign';
+    game.hintUntil = now + 999;
+    game.message = 'The umbrella lost its dots  +175';
+    game.messageUntil = now + 999;
+    return now;
   }
-  const target = coin === null ? FIELD.width / 2 : coin.x + coin.width / 2;
-  const centre = player.x + player.width / 2;
-  const wanted = target > centre + 8 ? 1 : target < centre - 8 ? -1 : 0;
-  let best = wanted;
-  let bestTime = timeToHit(state, wanted, horizon);
-  for (let index = 0; index < DIRECTIONS.length && bestTime !== Infinity; index += 1) {
-    const time = timeToHit(state, DIRECTIONS[index], horizon);
-    if (time > bestTime) {
-      bestTime = time;
-      best = DIRECTIONS[index];
-    }
+  if (name === 'harbor') {
+    startLevel(game, 0);
+    markFound(game, ['lantern-color'], now);
+    game.score = 100;
+    game.streak = 1;
+    game.timeLeft = 154;
+    game.message = 'One lantern changed its colour  +100';
+    game.messageUntil = now + 999;
+    return now;
   }
-  return best;
-}
-
-/**
- * Set `world` to the named scene (start, play or end; any other name is start) and return the
- * screen to draw over it and the best score to show.
- */
-export function stageShot(name, world) {
-  world.reset();
-  if (name !== 'play' && name !== 'end') {
-    for (let index = 0; index < START_SECONDS / STEP; index += 1) world.step(STEP, 0, true);
-    return { screen: SCREEN_TITLE, best: 0 };
+  if (name === 'garden') {
+    startLevel(game, 2);
+    markFound(game, ['owl-eyes', 'pond-moon', 'rose-color'], now);
+    game.score = 350;
+    game.streak = 3;
+    game.bestStreak = 3;
+    game.timeLeft = 121;
+    game.hintsLeft = 2;
+    game.hintsUsed = 1;
+    game.hintDiffId = 'gate-lantern';
+    game.hintUntil = now + 999;
+    game.message = 'The roses traded red for gold  +150';
+    game.messageUntil = now + 999;
+    return now;
   }
-  const limit = name === 'end' ? END_LIMIT_SECONDS : PLAY_SECONDS;
-  const horizon = name === 'end' ? HORIZON_END : HORIZON_PLAY;
-  for (let index = 0; index < limit / STEP; index += 1) {
-    if (world.step(STEP, autopilot(world.state, horizon), false) & EVENT_OVER) break;
+  if (name === 'win') {
+    startLevel(game, 1);
+    markFound(game, game.level.differences.map((d) => d.id), now);
+    game.screen = 'won';
+    game.score = 1860;
+    game.bestScore = 1860;
+    game.streak = 9;
+    game.bestStreak = 9;
+    game.timeLeft = 96;
+    game.stars = 3;
+    game.hintsLeft = 1;
+    game.message = '';
+    game.messageUntil = 0;
+    return now;
   }
-  const over = world.state.lives === 0;
-  return { screen: over ? SCREEN_OVER : SCREEN_PLAY, best: world.state.score };
+  return null;
 }
